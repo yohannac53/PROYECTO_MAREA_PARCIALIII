@@ -1,0 +1,340 @@
+/*
+  ESTILOS CSS SENCILLOS PARA MAREA
+  --------------------------------------
+  Este archivo contiene todo el diseño de la página.
+  Puedes cambiar los colores, fuentes y tamaños para personalizar tu web.
+  Los comentarios como este te explican qué hace cada parte del código.
+*/
+
+/* --- 1. Estilos Generales para toda la página --- */
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif; /* Tipo de letra principal. Puedes cambiarlo por "Georgia", "Verdana", etc. */
+    background-color: #f4f4f4;      /* Color de fondo de la página (un gris muy claro) */
+    color: #101010;                 /* Color del texto principal (gris oscuro) */
+    margin: 0;                      /* Quita el margen que los navegadores ponen por defecto */
+    padding: 0;                     /* Quita el relleno que los navegadores ponen por defecto */
+    display: flex;                  /* Activa el modo "Flexbox" para el body */
+    flex-direction: column;         /* Apila los elementos (header, main, footer) en una columna vertical */
+    min-height: 100vh;              /* Hace que el body ocupe, como mínimo, el 100% de la altura de la pantalla */
+}
+
+/* --- 2. Contenedor Principal --- */
+/* Usamos esta clase para centrar el contenido y evitar que ocupe toda la pantalla */
+.container {
+    width: 90%;                     /* El contenido ocupará el 90% del ancho de la pantalla */
+    max-width: 1000px;              /* Pero como máximo, medirá 1000 pixeles de ancho */
+    margin: 0 auto;                 /* Esto centra el contenedor horizontalmente (el 'auto' lo hace mágico) */
+}
+
+/* --- 3. Encabezado y Logo --- */
+header {
+    background-color: #3e2e1c;      /* Fondo beige para la barra de navegación */
+    padding: 20px;                  /* Espacio por dentro del encabezado para que no se vea apretado */
+    border-bottom: 2px solid #b0a07a; /* Línea gris clarita para separar el menú del resto */
+}
+
+.logo {
+    font-size: 44px;                /* Tamaño de letra para el logo "MAREA" */
+    font-weight: bold;              /* Letra en negrita */
+    color: #f9f7f6;                 /* Color café para el texto del logo */
+    text-decoration: none;          /* Le quita el subrayado a los links */
+}
+
+/* --- 4. Menú de Navegación --- */
+nav {
+    float: right;                   /* Alinea el menú a la derecha del encabezado */
+    margin-top: 10px;               /* Un pequeño margen para que el menú baje un poco y se alinee con el logo */
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;                /* Coloca los elementos del menú uno al lado del otro */
+    margin-left: 20px;              /* Espacio entre cada opción del menú */
+}
+
+nav ul li a {
+    color: #efe2b6;                 /* Color para los links del menú */
+    text-decoration: none;          /* Le quita el subrayado */
+    font-size: 16px;                /* Tamaño de letra de los links */
+}
+
+/* Esto cambia el color del link cuando pasas el ratón por encima */
+nav ul li a:hover {
+    color: #b1aa98;                 /* Color gris claro */
+}
+
+/* Esta clase la ponemos en el HTML para saber en qué página estamos */
+.active {
+    color: #b38664;                 /* Le pone el color beige al link de la página actual */
+}
+
+
+/* --- 5. Sección de Bienvenida (Hero) --- */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('images/banner.jpg.jpeg');
+    background-size: cover;
+    background-position: center;
+    padding: 150px 20px;
+    text-align: center;
+    color: hsl(52, 69%, 87%);
+}
+
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+/* --- 6. Botones --- */
+.cta-button {
+    background-color: #6f4e37;      /* Color de fondo del botón */
+    color: #ffffff;                 /* Color del texto del botón */
+    padding: 12px 25px;             /* Relleno para hacerlo más grande */
+    text-decoration: none;          /* Quita el subrayado */
+    border-radius: 5px;             /* Redondea las esquinas del botón */
+    margin-top: 20px;               /* Espacio arriba del botón */
+}
+
+/* Cambia el color del botón al pasar el ratón por encima */
+.cta-button:hover {
+    background-color: #a99466;
+}
+
+
+/* --- 7. Secciones de Contenido General --- */
+.content-section {
+    background-color: #cbb397;      /* Fondo rosa beige claro para las cajas de contenido */
+    padding: 40px;                  /* Relleno por todos los lados */
+    margin-top: 30px;               /* Espacio entre las secciones */
+    border: 1px solid #b4a288;      /* Borde gris claro */
+}
+
+.content-section h2 {
+    font-size: 36px;
+    color: #6f4e37;
+    text-align: center;             /* Centra los títulos de sección */
+    margin-top: 0;                  /* Quita el margen superior del título */
+}
+
+/* --- 8. Pie de Página --- */
+footer {
+    background-color: #3e2e1c;      /* Fondo café oscuro para el pie de página */
+    color: #ffffff;                 /* Texto blanco */
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.image {
+    text-align: center;             /* Centra la imagen dentro de su contenedor */
+    margin-top: 20px;
+}
+
+
+/* REGLA PARA EMPUJAR EL FOOTER HACIA ABAJO --- */
+main {
+    flex-grow: 1; /* Le dice a la sección <main> que crezca y ocupe todo el espacio vertical disponible */
+}
+
+
+/* Solo aplica a la sección de contacto */
+.contacto .content-flex {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.contacto .content-flex .text {
+    flex: 1;
+}
+
+.contacto .content-flex .image {
+    flex: 1;
+    text-align: right;
+}
+
+.contacto .content-flex .image img {
+    max-width: 50%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Diseño responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+    .contacto .content-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* --- Carrusel con efecto de desvanecido y controles --- */
+.carousel {
+  max-width: 800px;
+  position: relative;
+  margin: 40px auto 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.slides {
+  display: none;
+}
+
+.slides img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+}
+
+/* Efecto de desvanecido */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* Flechas de navegación */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 10px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 24px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.4);
+}
+
+/* Puntos indicadores */
+.dots-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 14px;
+  width: 14px;
+  margin: 0 4px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.active-dot, .dot:hover {
+  background-color: #6f4e37;
+}
+
+
+/* --- 9. SECCIÓN DE PRODUCTOS MAREA --- */
+
+.productos {
+    padding: 60px 5%;
+    background-color: #f4f0e9;
+    text-align: center;
+}
+
+.productos-encabezado h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #6f4e37;
+    margin-bottom: 10px;
+}
+
+.productos-encabezado p {
+    color: #6b6259;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+.productos-contenedor {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.producto {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+}
+
+.producto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.producto h3 {
+    font-family: Georgia, serif;
+    color: #8b6b45;
+    font-size: 23px;
+    margin: 18px 0 10px;
+}
+
+.producto p {
+    color: #625b54;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 90px;
+}
+
+.producto span {
+    display: block;
+    color: #6f4e37;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+/* Adaptación para tablets y celulares */
+
+@media (max-width: 900px) {
+    .productos-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .productos-contenedor {
+        grid-template-columns: 1fr;
+    }
+}

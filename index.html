@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marea - Llevate un pedacito del mar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Marea Joyería</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="mision.html">Misión</a></li>
+                    <li><a href="vision.html">Visión</a></li>
+                    <li><a href="contacto.html">Contáctanos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BIENVENIDA -->
+        <section class="hero">
+            <h1>El arte de crear tu esencia con Marea</h1>
+            <p>Descubre Acapulco a través de nuestra joyería.</p>
+            <a href="nosotros.html" class="cta-button">Conoce nuestra historia</a>
+        </section>
+
+        <!-- CARRUSEL -->
+        <section class="carousel">
+
+            <div class="slides fade">
+                <img src="images/carrusel1.jpg" alt="Colección Marea">
+            </div>
+
+            <div class="slides fade">
+                <img src="images/carrusel2.jpg" alt="Joyería Marea">
+            </div>
+
+            <div class="slides fade">
+                <img src="images/carrusel3.jpg" alt="Accesorios Marea">
+            </div>
+
+            <div class="slides fade">
+                <img src="images/carrusel4.jpg" alt="Colección de accesorios">
+            </div>
+
+            <div class="slides fade">
+                <img src="images/carrusel5.jpg" alt="Diseños Marea">
+            </div>
+
+            <a class="prev" onclick="cambiarSlide(-1)">&#10094;</a>
+            <a class="next" onclick="cambiarSlide(1)">&#10095;</a>
+
+        </section>
+
+        <div class="dots-container">
+            <span class="dot" onclick="mostrarSlide(1)"></span>
+            <span class="dot" onclick="mostrarSlide(2)"></span>
+            <span class="dot" onclick="mostrarSlide(3)"></span>
+            <span class="dot" onclick="mostrarSlide(4)"></span>
+            <span class="dot" onclick="mostrarSlide(5)"></span>
+        </div>
+
+        <!-- BIENVENIDO A MAREA -->
+        <div class="container">
+            <section class="content-section">
+                <h2>Bienvenido a Marea Joyería</h2>
+
+                <p>
+                    Sumérgete en un mundo donde la joyería cuenta una historia.
+                    En Marea creamos joyas inspiradas en la belleza del mar y la
+                    esencia de la naturaleza, seleccionando cada detalle para
+                    darle vida a accesorios únicos. Más que joyería, somos una
+                    forma de expresar tu estilo y llevar contigo un pedacito de
+                    aquello que te hace especial.
+                </p>
+
+                <div class="image">
+                    <img src="images/imagen1marea.jpg" alt="Crea tu propia esencia" height="200">
+                    <img src="images/imagen2marea.jpg" alt="Marea Joyería" height="200">
+                </div>
+            </section>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <section class="productos" id="productos">
+
+            <div class="productos-encabezado">
+                <h2>Nuestra Colección</h2>
+                <p>El brillo de Acapulco en cada detalle.</p>
+            </div>
+
+            <div class="productos-contenedor">
+
+                <div class="producto">
+                    <img src="images/collares.jpg" alt="Collares Marea">
+                    <h3>Collares</h3>
+                    <p>Elaborados con acero inoxidable, cadenas de distintos estilos y dijes decorativos.</p>
+                    <span>$120 - $180 MXN</span>
+                </div>
+
+                <div class="producto">
+                    <img src="images/pulseras.jpg" alt="Pulseras Marea">
+                    <h3>Pulseras</h3>
+                    <p>De acero inoxidable, con cuentas, dijes y diseños ajustables.</p>
+                    <span>$80 - $130 MXN</span>
+                </div>
+
+                <div class="producto">
+                    <img src="images/aretes.jpg" alt="Aretes Marea">
+                    <h3>Aretes</h3>
+                    <p>De acero inoxidable, con diseños pequeños, colgantes y minimalistas.</p>
+                    <span>$60 - $110 MXN</span>
+                </div>
+
+                <div class="producto">
+                    <img src="images/anillos.jpg" alt="Anillos Marea">
+                    <h3>Anillos</h3>
+                    <p>De acero inoxidable, con diseños lisos, decorativos y ajustables.</p>
+                    <span>$70 - $120 MXN</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Marea Joyería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DEL CARRUSEL -->
+    <script>
+        let numeroSlide = 1;
+        let temporizador;
+
+        function mostrarSlide(numero) {
+            let slides = document.getElementsByClassName("slides");
+            let dots = document.getElementsByClassName("dot");
+
+            if (numero > slides.length) numeroSlide = 1;
+            else if (numero < 1) numeroSlide = slides.length;
+            else numeroSlide = numero;
+
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+                dots[i].classList.remove("active-dot");
+            }
+
+            slides[numeroSlide - 1].style.display = "block";
+            dots[numeroSlide - 1].classList.add("active-dot");
+        }
+
+        function cambiarSlide(direccion) {
+            mostrarSlide(numeroSlide + direccion);
+            iniciarCarrusel();
+        }
+
+        function iniciarCarrusel() {
+            clearInterval(temporizador);
+
+            temporizador = setInterval(function() {
+                mostrarSlide(numeroSlide + 1);
+            }, 4000);
+        }
+
+        mostrarSlide(1);
+        iniciarCarrusel();
+    </script>
+
+</body>
+</html>
